@@ -1,0 +1,62 @@
+services:
+  ptts-en:
+    image: ghcr.io/gradium-ai/ptts-openai-server:main-vulkan
+    container_name: ptts-en
+    restart: unless-stopped
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${RENDER_GID}"
+    env_file:
+      - .env
+    environment:
+      PTTS_MODEL: hf://gradium/phonon-40m-en # License: CC-BY-NC-4.0
+      #PTTS_MODEL: hf://gradium/phonon-31m-en # License: apache-2.0
+      PTTS_LANG: en
+      HF_HOME: /home/phonon/.cache/huggingface
+    volumes:
+      - hf-cache-en:/home/phonon/.cache/huggingface
+
+  ptts-de:
+    image: ghcr.io/gradium-ai/ptts-openai-server:main-vulkan
+    container_name: ptts-de
+    restart: unless-stopped
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${RENDER_GID}"
+    env_file:
+      - .env
+    environment:
+      PTTS_MODEL: hf://gradium/phonon-40m-de # License: CC-BY-NC-4.0
+      PTTS_LANG: de
+      HF_HOME: /home/phonon/.cache/huggingface
+    volumes:
+      - hf-cache-de:/home/phonon/.cache/huggingface
+
+  tts-router:
+    build: ./tts-router
+    container_name: tts-router
+    restart: unless-stopped
+    expose:
+      - "8880"
+    # Optional: local access for testing
+    ports:
+      - "127.0.0.1:8882:8880"
+    environment:
+      PTTS_BACKEND_EN: http://ptts-en:8880
+      PTTS_BACKEND_DE: http://ptts-de:8880
+      TTSR_FALLBACK_LANGUAGE: en
+      TTSR_MIN_CONFIDENCE: "0.60"
+      TTSR_MINIMUM_MARGIN: "0.15"
+      TTSR_TIMEOUT: "600"
+    volumes:
+      - ./tts-router-data:/app/config
+    depends_on:
+      - ptts-en
+      - ptts-de
+
+
+volumes:
+  hf-cache-en:
+  hf-cache-de:

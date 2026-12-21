@@ -1,0 +1,12 @@
+{
+    "defaults": {
+        "en": "default",
+        "de": "default"
+    },
+    "users": {
+        "user@example.com": {
+            "en": "Easton",
+            "de": "Anton"
+        }
+    }
+}

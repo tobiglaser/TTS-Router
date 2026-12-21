@@ -1,0 +1,52 @@
+{
+    "version": 1,
+    "disable_existing_loggers": false,
+    "formatters": {
+        "standard": {
+            "format": "%(asctime)s.%(msecs)03d %(levelname)s %(name)-16s: %(message)s",
+            "datefmt": "%Y-%m-%dT%H:%M:%S"
+        }
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "standard",
+            "stream": "ext://sys.stdout"
+        }
+    },
+    "root": {
+        "level": "INFO",
+        "handlers": [
+            "console"
+        ]
+    },
+    "loggers": {
+        "uvicorn": {
+            "level": "INFO",
+            "handlers": [],
+            "propagate": true
+        },
+        "uvicorn.error": {
+            "level": "INFO",
+            "handlers": [],
+            "propagate": true
+        },
+        "uvicorn.access": {
+            "level": "INFO",
+            "handlers": [
+                "console"
+            ],
+            "propagate": false
+        },
+        "httpx": {
+            "level": "INFO",
+            "handlers": [],
+            "propagate": true
+        },
+        "tts-router": {
+            "level": "INFO",
+            "handlers": [],
+            "propagate": true
+        }
+    }
+}

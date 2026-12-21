@@ -1,0 +1,4 @@
+fastapi
+uvicorn[standard]
+httpx
+lingua-language-detector>=2.0,<3
