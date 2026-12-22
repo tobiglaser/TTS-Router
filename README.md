@@ -6,6 +6,33 @@ Allows user specific voice preferences, if an email is provided in the request h
 As of now, preferences have to be edited manually in the docker volume.
 Uses Open-AI compatible API.
 
+[Voice samples](https://huggingface.co/gradium/phonon-voices)
+
+## Setup
+
+GradiumAIs Phonon 40b models are licensed CC-BY-NC,
+they ensure your acknowledgment by gating the model.
+To get access, sign into HuggingFace, accept the models (e.g.
+[en](https://huggingface.co/gradium/phonon-40m-en) &
+[de](https://huggingface.co/gradium/phonon-40m-de))
+Terms&Conditions and provide a (read-only) HuggingFace-API-Token
+in a `.env`-file adjacent to compose.yaml like.
+
+When using the vulkan images of PTTS, depending on the systems rights,
+the container must be added to the render group.
+
+To get the system specific group ID use
+```bash
+$ getent group render | cut -d: -f3
+```
+
+Example `.env`
+```bash
+HF_TOKEN=hf_xKcdD0EsuRm0M
+RENDER_GID=105
+```
+
+
 ## Test the router
 
 Since we published the router on localhost port 8882, you can inspect it directly.
